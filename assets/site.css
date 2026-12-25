@@ -412,6 +412,8 @@ nav .sub{display:none;list-style:none;margin:0;padding:0}
     background:var(--cream-soft);border:1px solid #e7e1d6;border-radius:12px;
     box-shadow:0 18px 30px -18px rgba(0,0,0,.3);flex-direction:column;gap:0;
     font-size:12.5px;letter-spacing:.05em;text-transform:none}
+  /* puente invisible sobre el hueco: sin él, el desplegable se cierra al bajar el ratón */
+  nav .sub::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
   nav .sub li a{display:block;padding:9px 18px}
   nav .sub li a:hover{background:var(--cream)}
   nav li.con-sub:hover .sub,nav li.con-sub.abierto .sub,nav li.con-sub:focus-within .sub{display:block}
