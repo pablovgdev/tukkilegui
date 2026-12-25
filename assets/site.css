@@ -565,3 +565,56 @@ nav .sub{display:none;list-style:none;margin:0;padding:0}
 
 /* las FAQ caben en un solo bloque */
 .camino .faq-foto{object-position:36% center}
+
+/* ══ página de inicio: todos los viajes ════════════ */
+
+.portada-inicio{padding:52px 0 44px}
+.inicio .portada .wrap,.viajes .wrap,.modo .wrap,.inicio .cta .wrap{max-width:1100px}
+.inicio .isa>img,.inicio .isa .wrap{max-width:1040px}
+.inicio .isa .wrap{padding-left:0;padding-right:0}
+.inicio .isa .tit{padding-right:30px}
+.inicio .isa p{max-width:860px}
+.portada-inicio h1{font-size:clamp(40px,8.4vw,96px);line-height:.98;text-wrap:balance}
+.portada-inicio .lema{margin:20px 0 0;font-size:clamp(17px,2vw,21px);line-height:1.5}
+.portada-inicio .lema b{color:var(--orange)}
+
+/* tarjetas: dos por fila; si la última queda sola, ocupa todo el ancho */
+.viajes{padding:0 0 84px}
+.viajes h2{font-family:var(--sans);font-weight:800;font-size:clamp(21px,2.6vw,27px);letter-spacing:-.01em;margin-bottom:20px}
+.viajes-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.viaje{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid #ece6db;
+  border-radius:20px;overflow:hidden}
+.viaje-foto{overflow:hidden}
+.viaje-foto img{width:100%;aspect-ratio:1.5;object-fit:cover;transition:transform .5s ease}
+.viaje:hover .viaje-foto img{transform:scale(1.03)}
+.viaje-texto{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:26px 30px 30px}
+.viaje .fechas{margin:0 0 8px;font-weight:700;font-size:15px;color:#7a7266}
+.viaje h3{font-size:clamp(30px,4vw,44px);color:var(--orange)}
+.viaje p{margin:14px 0 0;font-size:16px;line-height:1.55}
+.viaje .datos{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:auto 0 0;padding:18px 0 20px}
+.viaje .datos b{font-size:19px;font-weight:800}
+.viaje .datos b:first-child{margin-right:8px}
+.viaje .datos span{font-size:14.5px;color:#7a7266}
+.viaje .btn::after{content:"";position:absolute;inset:0}
+.viaje .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(min-width:761px){
+  .viaje:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+  .viaje:last-child:nth-child(odd) .viaje-foto img{height:100%}
+}
+@media(max-width:760px){.viajes-lista{grid-template-columns:1fr}.viajes{padding-bottom:60px}}
+@media(max-width:560px){.viaje-texto{padding:22px 20px 24px}}
+@media(prefers-reduced-motion:reduce){.viaje-foto img{transition:none}.viaje:hover .viaje-foto img{transform:none}}
+
+/* cómo viajamos */
+.modo{background:var(--cream);padding:78px 0}
+.modo .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:center}
+.modo img{width:100%;aspect-ratio:.8;object-fit:cover;border-radius:20px}
+.modo h2{font-size:clamp(29px,5.2vw,54px);color:var(--orange);margin-bottom:28px}
+.modo h3{font-family:var(--sans);font-weight:800;font-size:19px;line-height:1.3}
+.modo p{margin:5px 0 22px;font-size:16.5px;line-height:1.55}
+.modo p:last-child{margin-bottom:0}
+@media(max-width:760px){.modo{padding:60px 0}.modo .wrap{grid-template-columns:1fr;gap:32px}
+  .modo img{order:1;aspect-ratio:1.1}}
+.inicio .cta .solicita{max-width:34em}
+.inicio .cta .botones{margin-bottom:0}
+@media(max-width:560px){.inicio .isa .tit{padding-right:0}}
