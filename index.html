@@ -24,7 +24,7 @@
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#top"><img src="assets/logo.png" alt="Tukki Legui"></a>
+    <a class="brand" href="#top"><img width="1600" height="914" src="assets/logo.png" alt="Tukki Legui"></a>
     <ul id="menu">
       <li class="con-sub">
         <a href="#viajes">Viajes</a>
@@ -58,7 +58,7 @@
          Si el número es impar, el último ocupa todo el ancho. Añádelo también al menú y al pie. -->
     <ul class="viajes-lista">
       <li class="viaje">
-        <div class="viaje-foto"><img src="assets/mexico/valores-hero.jpg" alt="Calle de Oaxaca de noche, cubierta de papel picado de colores"></div>
+        <div class="viaje-foto"><img width="1600" height="842" src="assets/mexico/valores-hero.jpg" alt="Calle de Oaxaca de noche, cubierta de papel picado de colores"></div>
         <div class="viaje-texto">
           <p class="fechas">18 de febrero – 2 de marzo de 2027</p>
           <h3>México</h3>
@@ -68,7 +68,7 @@
         </div>
       </li>
       <li class="viaje">
-        <div class="viaje-foto"><img src="assets/camino/portada.jpg" alt="Grupo de nueve mujeres sonriendo sobre unas rocas en una ruta de Tukki Legui"></div>
+        <div class="viaje-foto"><img width="1600" height="1200" src="assets/camino/portada.jpg" alt="Grupo de nueve mujeres sonriendo sobre unas rocas en una ruta de Tukki Legui"></div>
         <div class="viaje-texto">
           <p class="fechas">22–29 de marzo de 2027 · Semana Santa</p>
           <h3>Camino de Santiago</h3>
@@ -83,7 +83,7 @@
 
 <section class="modo" id="como-viajamos">
   <div class="wrap">
-    <img src="assets/camino/raiz-1.jpg" alt="Dos mujeres con mochila caminando de espaldas por una carretera entre abetos">
+    <img width="960" height="1280" loading="lazy" src="assets/camino/raiz-1.jpg" alt="Dos mujeres con mochila caminando de espaldas por una carretera entre abetos">
     <div>
       <h2>Cómo viajamos</h2>
       <h3>Entre mujeres sáficas</h3>
@@ -109,7 +109,7 @@
 </section>
 
 <section class="isa" id="isa">
-  <img src="assets/isa.jpg" alt="Isa en una playa del Pacífico colombiano">
+  <img width="1600" height="988" loading="lazy" src="assets/isa.jpg" alt="Isa en una playa del Pacífico colombiano">
   <div class="wrap">
     <div class="tit">
       <h2>Tu compañía</h2>
@@ -128,7 +128,7 @@
     <div class="wrap">
       <div class="pie-cols">
         <div class="pie-marca">
-          <img src="assets/logo-white.png" alt="Tukki Legui">
+          <img width="1600" height="914" loading="lazy" src="assets/logo-white.png" alt="Tukki Legui">
           <p>Viajes para mujeres LBTQ+ con aventura, naturaleza e inmersión cultural,
              y sitio para ser una misma.</p>
         </div>
@@ -160,28 +160,6 @@
     </div>
   </div>
 </footer>
-<script>
-(function(){
-  var barra = document.querySelector('nav');
-  var boton = barra.querySelector('.hamburguesa');
-  function cerrarSub(){ var cs = barra.querySelector('.con-sub'); if(cs){ cs.classList.remove('abierto'); cs.querySelector('.abre-sub').setAttribute('aria-expanded','false'); } }
-  function cerrar(){ barra.classList.remove('abierto'); boton.setAttribute('aria-expanded','false');
-    setTimeout(cerrarSub, 0); }   // tras el salto al ancla: si se oculta antes, el navegador no desplaza
-  boton.addEventListener('click', function(){
-    var abierto = barra.classList.toggle('abierto');
-    boton.setAttribute('aria-expanded', String(abierto));
-    boton.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
-  });
-  barra.querySelectorAll('#menu a').forEach(function(a){ a.addEventListener('click', cerrar); });
-  var conSub = barra.querySelector('.con-sub'), abreSub = barra.querySelector('.abre-sub');
-  abreSub.addEventListener('click', function(e){
-    e.preventDefault();
-    var abierto = conSub.classList.toggle('abierto');
-    abreSub.setAttribute('aria-expanded', String(abierto));
-  });
-  document.addEventListener('click', function(e){ if(!conSub.contains(e.target)) cerrarSub(); });
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape') cerrar(); });
-})();
-</script>
+<script src="assets/menu.js"></script>
 </body>
 </html>

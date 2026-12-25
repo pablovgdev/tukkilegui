@@ -31,7 +31,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:86px}
 body{margin:0;background:var(--cream-soft);color:var(--ink);
   font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 h1,h2,h3,h4{font-family:var(--serif);line-height:1.02;margin:0;font-weight:900}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 30px;position:relative;z-index:1}
 .narrow{max-width:820px}
@@ -127,7 +127,7 @@ nav.abierto .hamburguesa span:nth-child(3){transform:translateY(-10px) rotate(-4
   margin:56px auto 0;border-radius:20px}
 .raiz{padding:52px 30px 78px}
 .raiz .head{padding-top:48px}
-.eyebrow{font-family:var(--serif);font-size:23px;color:#9a9285;margin:0 0 4px}
+.eyebrow{font-family:var(--serif);font-size:23px;color:#6B6458;margin:0 0 4px}
 .raiz h2{font-size:clamp(24px,4.8vw,50px);color:var(--orange)}
 .raiz h2 span{color:var(--ink)}
 .raiz .cols{columns:2;column-gap:46px;margin-top:26px;font-size:14.5px;line-height:1.55}
@@ -177,7 +177,7 @@ nav.abierto .hamburguesa span:nth-child(3){transform:translateY(-10px) rotate(-4
 .destino:nth-of-type(even){background:var(--cream)}
 .destino h2{font-size:clamp(27px,5.6vw,58px);color:var(--orange)}
 .destino .claim{font-weight:700;font-size:17px;margin:14px 0 1px}
-.destino .fechas{color:#928c80;font-size:14px;margin:0 0 24px}
+.destino .fechas{color:#6B6458;font-size:14px;margin:0 0 24px}
 .destino p{margin:0 0 13px;font-size:14.5px;line-height:1.6;text-align:justify;hyphens:auto}
 .cuerpo{display:grid;grid-template-columns:.92fr 1.08fr;gap:34px;margin-top:26px;align-items:start}
 .cuerpo .col{display:flex;flex-direction:column;gap:22px}
@@ -198,7 +198,7 @@ nav.abierto .hamburguesa span:nth-child(3){transform:translateY(-10px) rotate(-4
 .pill{display:inline-block;background:var(--orange);color:#fff;border-radius:999px;
   padding:8px 22px;font-weight:700;margin:16px 0 4px;font-size:15px}
 .pill b{font-weight:700}
-.dividido{color:#928c80;font-size:14px;margin:0}
+.dividido{color:#6B6458;font-size:14px;margin:0}
 .bloque{background:var(--cream);padding:30px 34px;margin-top:22px;border-radius:16px}
 .bloque:nth-of-type(even){background:#fff;border:1px solid #ece6db}
 .bloque h3{font-family:var(--sans);font-size:21px;font-weight:800;letter-spacing:.02em}
@@ -287,6 +287,50 @@ nav.abierto .hamburguesa span:nth-child(3){transform:translateY(-10px) rotate(-4
   .pie-marca{grid-column:1/-1}}
 @media(max-width:520px){.pie{padding:48px 0 24px}.pie-cols{grid-template-columns:1fr;gap:32px}
   .pie-fin{margin-top:38px}}
+
+/* ══ lectura y uso ═════════════════════════════════ */
+
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.btn:focus-visible{border-radius:999px}
+.cta :focus-visible,.pie :focus-visible{outline-color:#fff}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* el naranja de marca se queda corto de contraste en texto pequeño: ahí va el oscuro */
+.raiz .hl,.raiz .parte-b .cierre,.intro .cierre,.intro-mx .cuerpo-intro .hl,.camino .hl,
+.bloque .sub,.isa .final{color:var(--orange-dark)}
+
+/* cuerpo de texto más grande; en móvil, sin justificar: en columnas estrechas abre huecos entre palabras */
+.valor p,.destino p,.bloque ul,.bloque>p,.bonus,.isa p,.faq .q p,.raiz .cols{font-size:15.5px}
+@media(max-width:760px){
+  .valor p,.destino p,.bloque ul,.bloque>p,.bonus,.isa p,.faq .q p,.caja p,.raiz .cols,.raiz-grid{font-size:16px}
+  .just,.raiz .cols p,.raiz-grid p,.valor p,.destino p,.bloque li,.bonus,.isa p,.faq .q p{
+    text-align:left;hyphens:manual}
+  .faq .q p{padding:0}
+}
+
+/* «Quién soy» lleva a la foto: que el título quepa en la misma pantalla */
+@media(min-width:761px){.isa>img{height:clamp(340px,62vh,560px);object-fit:cover;object-position:center 72%}}
+
+/* menú móvil: si no cabe (móvil apaisado), se desplaza por dentro */
+@media(max-width:900px){#menu{max-height:calc(100vh - 86px);max-height:calc(100dvh - 86px);overflow-y:auto}}
+
+/* pie: texto en blanco (sobre el naranja, cualquier transparencia baja del contraste mínimo) y enlaces fáciles de tocar */
+.pie h4,.pie-marca p,.pie-fin small,.pie-fin nav a{color:#fff}
+.pie h4{font-size:13px;letter-spacing:.12em;margin-bottom:8px}
+.pie ul{gap:0;font-size:15.5px}
+.pie ul a{display:inline-block;padding:6px 0}
+.pie-fin small,.pie-fin nav{font-size:14px}
+.pie-fin nav a{padding:6px 0}
+@media(max-width:820px){.pie ul a,.pie .contacto a{padding:10px 0}
+  .pie-fin nav{gap:0 22px}.pie-fin nav a{padding:12px 0}}
+@media(min-width:901px){#menu{align-items:center}#menu>li>a{display:block;padding:13px 0}}
+@media(max-width:420px){nav .btn{font-size:14px;padding:11px 14px}}
+/* título legible sobre la foto */
+.valores-hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,.15) 55%,rgba(0,0,0,0))}
+.valores-hero h2{z-index:1}
+/* reserva en móvil: botones a todo el ancho, sin la «o» suelta */
+@media(max-width:560px){.cta .botones .o{display:none}.cta .botones .btn{width:100%;text-align:center}}
 </style>
 </head>
 <body>
@@ -298,7 +342,7 @@ nav.abierto .hamburguesa span:nth-child(3){transform:translateY(-10px) rotate(-4
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="../../"><img src="../../assets/logo.png" alt="Tukki Legui, inicio"></a>
+    <a class="brand" href="../../"><img width="1600" height="914" src="../../assets/logo.png" alt="Tukki Legui, inicio"></a>
     <ul id="menu">
       <li><a href="#viaje">El viaje</a></li>
       <li><a href="#raiz">La raíz</a></li>
@@ -319,7 +363,7 @@ nav.abierto .hamburguesa span:nth-child(3){transform:translateY(-10px) rotate(-4
     <p class="l2">DEL PACÍFICO AL CARIBE</p>
     <p class="l3">PARA MUJERES LBTQ+</p>
   </div>
-  <figure><img src="../../assets/hero-ballena.jpg" alt="Cola de ballena jorobada sobre el Pacífico colombiano"></figure>
+  <figure><img width="1015" height="1447" src="../../assets/hero-ballena.jpg" alt="Cola de ballena jorobada sobre el Pacífico colombiano"></figure>
 </header>
 
 <section class="intro" id="viaje">
@@ -350,13 +394,13 @@ nav.abierto .hamburguesa span:nth-child(3){transform:translateY(-10px) rotate(-4
       <span><b>a lo mejor ahora un poquito sí.</b></span></p>
   </div>
   <div class="imagina-fotos">
-    <img class="fondo" src="../../assets/cafetal.jpg" alt="Cafetal en el Eje Cafetero">
-    <img class="encima" src="../../assets/cafe-granos.jpg" alt="Granos de café en distintos tuestes">
+    <img width="1200" height="714" loading="lazy" class="fondo" src="../../assets/cafetal.jpg" alt="Cafetal en el Eje Cafetero">
+    <img width="900" height="1324" loading="lazy" class="encima" src="../../assets/cafe-granos.jpg" alt="Granos de café en distintos tuestes">
     <span class="marca">TUKKI LEGUI</span>
   </div>
 </section>
 
-<img class="banda" src="../../assets/raiz-banner.jpg" alt="Isa en una hamaca en Nuquí">
+<img width="1600" height="727" loading="lazy" class="banda" src="../../assets/raiz-banner.jpg" alt="Isa en una hamaca en Nuquí">
 
 <section class="raiz" id="raiz">
   <div class="wrap head">
@@ -391,10 +435,10 @@ nav.abierto .hamburguesa span:nth-child(3){transform:translateY(-10px) rotate(-4
 
 <section class="valores">
   <div class="valores-hero">
-    <img src="../../assets/valores-hero.jpg" alt="Mural de dos mujeres afrocolombianas">
+    <img width="1243" height="647" loading="lazy" src="../../assets/valores-hero.jpg" alt="Mural de dos mujeres afrocolombianas">
     <h2>Lo que quiero<br>que vivamos juntas</h2>
   </div>
-  <img class="marca-agua" src="../../assets/logo.png" alt="" aria-hidden="true">
+  <img width="1600" height="914" loading="lazy" class="marca-agua" src="../../assets/logo.png" alt="" aria-hidden="true">
   <div class="wrap valores-grid">
     <div class="valor"><span class="num">1.</span><div>
       <h3>Un viaje diseñado desde una mirada feminista y LBTQ+</h3>
@@ -421,7 +465,7 @@ nav.abierto .hamburguesa span:nth-child(3){transform:translateY(-10px) rotate(-4
 
 <div class="ruta" id="ruta">
   <div class="ruta-caja">
-    <img src="../../assets/ruta-hero.jpg" alt="Palenquera en Cartagena de Indias">
+    <img width="1070" height="1513" loading="lazy" src="../../assets/ruta-hero.jpg" alt="Palenquera en Cartagena de Indias">
     <div class="marco"></div>
     <div class="t">
       <h2>NUESTRA<br>RUTA</h2>
@@ -441,12 +485,12 @@ nav.abierto .hamburguesa span:nth-child(3){transform:translateY(-10px) rotate(-4
     <p>Durante estos días conoceremos algunos de los <b>pueblos paisas</b> más bonitos, visitaremos una <b>finca familiar cafetera liderada por Doña Nelly y su nieto</b> para entender por qué el café forma parte de la identidad de esta región y todo el trabajo que hay detrás de cada taza. También jugaremos alguna que otra partida de <b>tejo</b> (el deporte nacional no oficial de Colombia) mientras nos tomamos unas polas, recorreremos el <b>Valle del Cocora y haremos mountain bike por La Carbonera</b>, donde se encuentra el bosque de palmas de cera más denso del mundo (ya puedes ir desempolvando la bici de tu infancia).</p>
     <div class="cuerpo">
       <div class="col">
-        <img class="rasgada" src="../../assets/eje-3.jpg" alt="Preparación de café en la finca de Doña Nelly">
-        <img class="redonda" src="../../assets/eje-2.jpg" alt="Interior del ecohotel cerca de Salento">
+        <img width="1100" height="1134" loading="lazy" class="rasgada" src="../../assets/eje-3.jpg" alt="Preparación de café en la finca de Doña Nelly">
+        <img width="1100" height="1038" loading="lazy" class="redonda" src="../../assets/eje-2.jpg" alt="Interior del ecohotel cerca de Salento">
       </div>
       <div class="col">
         <div><p>He elegido un ecohotel rodeado de naturaleza, muy cerca de Salento. Así podremos disfrutar del ambiente del pueblo sin renunciar a tener un lugar tranquilo donde descansar y seguir compartiendo el viaje entre todas.</p></div>
-        <img class="redonda" src="../../assets/eje-1.jpg" alt="Valle del Cocora">
+        <img width="1100" height="759" loading="lazy" class="redonda" src="../../assets/eje-1.jpg" alt="Valle del Cocora">
       </div>
     </div>
     <span class="marca">TUKKI LEGUI</span>
@@ -462,13 +506,13 @@ nav.abierto .hamburguesa span:nth-child(3){transform:translateY(-10px) rotate(-4
     <p>Solo estaremos un par de días en Medellín. Este viaje tenía otros protagonistas, pero me parecía un error pasar por Colombia sin conocer una ciudad tan sumamente impresionante.</p>
     <div class="cuerpo">
       <div class="col">
-        <img class="rasgada" src="../../assets/med-3.jpg" alt="Bandeja paisa">
-        <img class="redonda" src="../../assets/med-2.jpg" alt="Baile urbano en la Comuna 13">
+        <img width="389" height="410" loading="lazy" class="rasgada" src="../../assets/med-3.jpg" alt="Bandeja paisa">
+        <img width="900" height="1250" loading="lazy" class="redonda" src="../../assets/med-2.jpg" alt="Baile urbano en la Comuna 13">
       </div>
       <div class="col">
         <div><p>Pasearemos por algunos de sus barrios, visitaremos la <b>Comuna 13</b>, un barrio que ha pasado de ser uno de los lugares más castigados por la violencia a convertirse en un símbolo de transformación, donde el arte urbano cuenta buena parte de esa historia. También disfrutaremos de la gastronomía paisa antes de poner rumbo al Pacífico.</p>
           <p>No vamos a conocer Medellín en dos días. La idea es llevarnos una primera impresión… y quedarnos con ganas de volver.</p></div>
-        <img class="redonda" src="../../assets/med-1.jpg" alt="Arte urbano en la Comuna 13">
+        <img width="558" height="668" loading="lazy" class="redonda" src="../../assets/med-1.jpg" alt="Arte urbano en la Comuna 13">
       </div>
     </div>
     <span class="marca">TUKKI LEGUI</span>
@@ -486,14 +530,14 @@ nav.abierto .hamburguesa span:nth-child(3){transform:translateY(-10px) rotate(-4
     <p>Compartiremos tiempo con Jerry y conoceremos su <b>proyecto de turismo comunitario</b>. También visitaremos una <b>comunidad indígena Emberá</b> para acercarnos a su cultura y a su forma de entender el territorio. Lo haremos a través de una iniciativa gestionada por la propia comunidad.</p>
     <div class="cuerpo">
       <div class="col">
-        <img class="rasgada" src="../../assets/nuq-3.jpg" alt="Hoguera en la playa de Nuquí">
-        <img class="redonda" src="../../assets/nuq-1.jpg" alt="Ballena jorobada saltando frente a la costa del Chocó">
+        <img width="900" height="441" loading="lazy" class="rasgada" src="../../assets/nuq-3.jpg" alt="Hoguera en la playa de Nuquí">
+        <img width="453" height="528" loading="lazy" class="redonda" src="../../assets/nuq-1.jpg" alt="Ballena jorobada saltando frente a la costa del Chocó">
       </div>
       <div class="col">
         <div><p>Conoceremos un espacio dedicado a los <b>saberes ancestrales del Pacífico</b>, compartiremos tiempo con mujeres de la zona para acercarnos a su mirada sobre este territorio y entenderemos un poquito mejor la historia y la realidad de una región donde conviven las culturas afrodescendiente e indígena.</p>
           <p>Y, como no todo va a ser hacer actividades, también habrá tiempo para vivir Nuquí con calma: podremos unirnos al <b>grupo de deporte que organiza mi amigo Víctor en el malecón</b> (sí, las agujetas vienen incluidas), comer pescado recién hecho, hacer una <b>hoguera</b> en la playa si nos apetece o simplemente sentarnos a ver cómo cae la tarde.</p>
           <p>Las ballenas son una parte muy importante de este viaje. Pero ojalá cuando nos vayamos también nos llevemos un pedacito de la historia, las personas y la forma de vivir de este lugar.</p></div>
-        <img class="redonda" src="../../assets/nuq-2.jpg" alt="Grupo de deporte del malecón de Nuquí">
+        <img width="557" height="229" loading="lazy" class="redonda" src="../../assets/nuq-2.jpg" alt="Grupo de deporte del malecón de Nuquí">
       </div>
     </div>
     <span class="marca">TUKKI LEGUI</span>
@@ -510,14 +554,14 @@ nav.abierto .hamburguesa span:nth-child(3){transform:translateY(-10px) rotate(-4
     <p>También tendremos un <b>encuentro con una asociación LGTBQIA+ local</b> para conocer cómo se vive la diversidad en Colombia, compartir experiencias y acercarnos al contexto social del país desde quienes lo viven en primera persona. Y, quién sabe, puede que se alargue en una buena fiesta.</p>
     <div class="cuerpo">
       <div class="col">
-        <img class="rasgada" src="../../assets/car-3.jpg" alt="Mural en Getsemaní, Cartagena">
-        <img class="redonda" src="../../assets/car-1.jpg" alt="Encuentro con una asociación LGTBQIA+ en Cartagena">
+        <img width="431" height="461" loading="lazy" class="rasgada" src="../../assets/car-3.jpg" alt="Mural en Getsemaní, Cartagena">
+        <img width="1200" height="841" loading="lazy" class="redonda" src="../../assets/car-1.jpg" alt="Encuentro con una asociación LGTBQIA+ en Cartagena">
       </div>
       <div class="col">
         <div><p>En Cartagena nos alojaremos todas juntas en una <b>casa</b>. Me apetecía mucho terminar el viaje así, porque creo que después de casi dos semanas compartiendo carretera, lanchas, cafés, agujetas y muchas conversaciones, una casa tiene mucho más sentido que un hotel. Así podremos cerrar el viaje con espacio para nosotras y a nuestro ritmo.</p>
           <p>Y el último día no tendrá un plan cerrado. Prefiero que lo decidamos allí, cuando ya sepamos qué energía llevamos y qué nos apetece hacer como grupo. Igual acabamos en la playa, igual alguien se anima a hacer una inmersión de buceo o igual aparece un plan que ahora mismo ni imaginamos.</p>
           <p><b>Aquí pondremos fin al primer viaje de muchos ♡.</b></p></div>
-        <img class="redonda" src="../../assets/car-2.jpg" alt="Cúpulas del centro histórico de Cartagena al atardecer, con la bahía al fondo">
+        <img width="1200" height="896" loading="lazy" class="redonda" src="../../assets/car-2.jpg" alt="Cúpulas del centro histórico de Cartagena al atardecer, con la bahía al fondo">
       </div>
     </div>
     <span class="marca">TUKKI LEGUI</span>
@@ -579,7 +623,7 @@ nav.abierto .hamburguesa span:nth-child(3){transform:translateY(-10px) rotate(-4
   </div>
 </section>
 
-<img class="presu-foto" src="../../assets/comuna-banner.jpg" alt="Mural urbano en Medellín">
+<img width="1241" height="331" loading="lazy" class="presu-foto" src="../../assets/comuna-banner.jpg" alt="Mural urbano en Medellín">
 
 <section class="cta" id="reservar">
   <div class="wrap">
@@ -601,7 +645,7 @@ nav.abierto .hamburguesa span:nth-child(3){transform:translateY(-10px) rotate(-4
 </section>
 
 <section class="isa" id="isa">
-  <img src="../../assets/isa.jpg" alt="Isa en una playa del Pacífico colombiano">
+  <img width="1600" height="988" loading="lazy" src="../../assets/isa.jpg" alt="Isa en una playa del Pacífico colombiano">
   <div class="wrap">
     <div class="tit">
       <h2>Tu compañía</h2>
@@ -617,7 +661,7 @@ nav.abierto .hamburguesa span:nth-child(3){transform:translateY(-10px) rotate(-4
 
 <section class="faq" id="faq">
   <div class="faq-bloque">
-    <img class="faq-foto" src="../../assets/faq-side.jpg" style="object-position:left center"
+    <img width="900" height="1600" loading="lazy" class="faq-foto" src="../../assets/faq-side.jpg" style="object-position:left center"
          alt="Puesto de plátanos en Colombia">
     <div class="faq-texto">
       <h2>Preguntas<br><span>frecuentes</span></h2>
@@ -652,10 +696,10 @@ nav.abierto .hamburguesa span:nth-child(3){transform:translateY(-10px) rotate(-4
       <p>Al final, lo que une este viaje no es la edad. Es la forma de viajar.</p></div>
       <div class="faq-pie">
         <a class="btn" href="#reservar">Solicita tu plaza</a>
-        <img src="../../assets/logo.png" alt="Tukki Legui">
+        <img width="1600" height="914" loading="lazy" src="../../assets/logo.png" alt="Tukki Legui">
       </div>
     </div>
-    <img class="faq-foto" src="../../assets/faq-side.jpg" style="object-position:right center"
+    <img width="900" height="1600" loading="lazy" class="faq-foto" src="../../assets/faq-side.jpg" style="object-position:right center"
          alt="Báscula en un puesto de mercado">
   </div>
 </section>
@@ -663,8 +707,8 @@ nav.abierto .hamburguesa span:nth-child(3){transform:translateY(-10px) rotate(-4
 <footer>
   <div class="cierre-final">
     <div class="marco">
-      <img src="../../assets/cierre.jpg" alt="Isa en las murallas de Cartagena">
-      <img class="logo" src="../../assets/logo-white.png" alt="Tukki Legui">
+      <img width="1104" height="1600" loading="lazy" src="../../assets/cierre.jpg" alt="Isa en las murallas de Cartagena">
+      <img width="1600" height="914" loading="lazy" class="logo" src="../../assets/logo-white.png" alt="Tukki Legui">
       <span class="firma">Tu Colegui&nbsp;;)</span>
     </div>
   </div>
@@ -672,7 +716,7 @@ nav.abierto .hamburguesa span:nth-child(3){transform:translateY(-10px) rotate(-4
     <div class="wrap">
       <div class="pie-cols">
         <div class="pie-marca">
-          <img src="../../assets/logo-white.png" alt="Tukki Legui">
+          <img width="1600" height="914" loading="lazy" src="../../assets/logo-white.png" alt="Tukki Legui">
           <p>Viajes para mujeres LBTQ+ con aventura, naturaleza e inmersión cultural,
              y sitio para ser una misma.</p>
         </div>
@@ -709,19 +753,6 @@ nav.abierto .hamburguesa span:nth-child(3){transform:translateY(-10px) rotate(-4
   </div>
 </footer>
 
-<script>
-(function(){
-  var barra = document.querySelector('nav');
-  var boton = barra.querySelector('.hamburguesa');
-  function cerrar(){ barra.classList.remove('abierto'); boton.setAttribute('aria-expanded','false'); }
-  boton.addEventListener('click', function(){
-    var abierto = barra.classList.toggle('abierto');
-    boton.setAttribute('aria-expanded', String(abierto));
-    boton.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
-  });
-  barra.querySelectorAll('#menu a').forEach(function(a){ a.addEventListener('click', cerrar); });
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape') cerrar(); });
-})();
-</script>
+<script src="../../assets/menu.js"></script>
 </body>
 </html>
