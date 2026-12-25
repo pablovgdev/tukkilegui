@@ -510,9 +510,9 @@ nav .sub{display:none;list-style:none;margin:0;padding:0}
 .origen-fila.invertida{grid-template-columns:1fr 1.5fr;margin-top:56px}
 .origen-fila img{width:100%;height:auto;aspect-ratio:.72;object-fit:cover;border-radius:16px}
 .origen-fila.invertida img{object-position:center 62%}
-.origen-fila p{margin:0 0 18px;font-weight:700;font-size:19px;line-height:1.55}
+.origen-fila p{margin:0 0 18px;font-weight:400;font-size:19px;line-height:1.55}
 .origen-fila p:last-child{margin-bottom:0}
-.origen-fila p b{color:var(--verde)}
+.origen-fila p b{color:var(--verde);font-weight:inherit}
 .origen .ultreia{margin:56px 0 0;padding-top:22px;border-top:8px solid #E0A52C;text-align:center;
   font-family:var(--serif);font-style:italic;font-weight:700;font-size:22px}
 @media(max-width:760px){.origen-fila,.origen-fila.invertida{grid-template-columns:1fr;gap:28px}
